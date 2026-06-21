@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Frappé ☕</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #e6d3b3;
+      font-family: Arial;
+      color: #1f1f1f;
+      transition: background 0.4s ease;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    #yes {
+      background: #22c55e;
+      color: white;
+      transform-origin: center;
+    }
+
+    #no {
+      background: #ef4444;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Nu-i așa că îmi dai un frappé gratis? ☕😳</h1>
+
+  <div class="buttons">
+    <button id="yes">DA</button>
+    <button id="no">NU</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    let scale = 1;
+    let step = 0;
+    let moveX = 0;
+
+    const messages = [
+      "DA ☕",
+      "PLEASE 😭",
+      "DE CE NU? 🥺",
+      "TE ROG FRAPPÉ 😭☕",
+      "OK MĂCAR UNUL 🧋",
+      "ULTIMA ȘANSĂ 😭"
+    ];
+
+    const colors = [
+      "#e6d3b3",
+      "#d8b98a",
+      "#c89b6c",
+      "#a8744f",
+      "#7c5a3a"
+    ];
+
+    noBtn.addEventListener("click", () => {
+      // crește DA
+      scale += 0.5;
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // schimbă text DA
+      if (step < messages.length - 1) step++;
+      yesBtn.innerText = messages[step];
+
+      // schimbă fundal
+      document.body.style.background =
+        colors[Math.min(step, colors.length - 1)];
+
+      // MUTĂ BUTONUL NU SPRE DREAPTA
+      moveX += 25;
+      noBtn.style.transform = `translateX(${moveX}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          background:#7c5a3a;
+          color:white;
+          font-family:Arial;
+        ">
+          <h1>Yeyyy ☕😍</h1>
+          <h2>Frappé secured!</h2>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
